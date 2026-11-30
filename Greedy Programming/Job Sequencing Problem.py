@@ -1,16 +1,10 @@
 """
-Approach  :
-    - We want to pick the highest profit job first
-    - So we sort the list by the profit in decreasing order
-    - Then we schedule them as late as possible
+Approach :
+    1. Select the highest profit first
+    2. Schedule it as late as possible
 
-
-Why do we want to schedule a job as late as possible?
-    This is because the earlier slots can cater to alot of jobs while the later jobs can cater to lesser jobs.
-    For example a slot 2 can cater to job with deadline 2 or more so jobs with deadline [2, 3, 4, 5] but slot 5 can only
-    cater to job with deadline 5
-
-
+The intuition is simple, it's like completing the HW at the very end, that way you save time to do important things
+that you need to submit before it.
 """
 
 
@@ -18,27 +12,34 @@ class Solution:
     def jobSequencing(self, deadline, profit):
 
         jobs = []
-
         for i in range(len(deadline)):
             jobs.append([profit[i], deadline[i]])
 
-        jobs.sort(reverse=True, key=lambda x: x[0])
-
-        jobsExecuted = 0
+        jobs.sort(reverse=True)
+        schedule = [False] * (len(jobs) + 1)
         totalProfit = 0
-        schedule = [False] * len(deadline) # False means the slow is empty
+        jobsCompleted = 0
 
-        for job in jobs:
+        for profit, deadline in jobs:
 
-            currIndex = job[1] - 1
+            # step 1: find the slot
 
-            while currIndex >= 0 and schedule[currIndex] != False:
-                currIndex -= 1
+            spot = None
+            while deadline > 0:
+                if schedule[deadline] is False:
+                    spot = deadline
+                    break
+                deadline -= 1
 
-            if currIndex >= 0:
-                schedule[currIndex] = True
-                jobsExecuted += 1
-                totalProfit += job[0]
+            # step 2 : block the spot and take the profit
+            if spot is not None:
+                totalProfit += profit
+                schedule[deadline] = True
+                jobsCompleted += 1
 
 
-        return [jobsExecuted, totalProfit]
+        return [jobsCompleted, totalProfit]
+
+s = Solution()
+print(s.jobSequencing(deadline= [4, 1, 1, 1], profit = [20, 10, 40, 30]))
+
