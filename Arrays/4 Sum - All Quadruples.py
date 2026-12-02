@@ -4,41 +4,42 @@ How to avoid duplicates?
     - The problem statements want us to not return duplicate quadruplet (by value and not index)
     - so 1 2 1 2 is same as 2 1 2 1
     - So make the above to cases 1 1 2 2 we sort the array and then use a set to eliminate the duplicates
+
+Time complexity : O(nlogn) + O(n^3)
 """
 
 
 
 
+
+
 class Solution:
-    def fourSum(self, arr, target):
+    def fourSum(self, nums, target):
 
-        arr.sort()
-        res = set()
+        nums.sort()
+        ans = set()
 
-        for i in range(len(arr) - 3):
-            for j in range(i + 1, len(arr) - 2):
+        for i in range(len(nums) - 3):
+            for j in range(i + 1, len(nums) - 2):
 
                 left = j + 1
-                right = len(arr) - 1
+                right = len(nums) - 1
 
                 while left < right:
 
-                    currSum = arr[i] + arr[j] + arr[left] + arr[right]
+                    currSum = nums[i] + nums[j] + nums[left] + nums[right]
 
                     if currSum == target:
-                        res.add((arr[i], arr[j], arr[left], arr[right]))
+                        ans.add((nums[i], nums[j], nums[left], nums[right]))
                         left += 1
                         right -= 1
 
-                    elif currSum < target:
-                        left += 1
+                    elif currSum > target:
+                        right -= 1
 
                     else:
-                        right -= 1
+                        left += 1
 
-        ans = []
-        for element in res:
-            ans.append(list(element))
+        return list(ans)
 
-        return sorted(ans)
 
