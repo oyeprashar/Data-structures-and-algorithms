@@ -21,9 +21,6 @@ class HitCounter:
                 break
 
     def getHits(self, timestamp):
-
-        # we need to remove all the requests which are more than 5 mins old based on this supplied timestamp
-
         self.evict(timestamp)
         return len(self.queue)
 
