@@ -14,6 +14,7 @@ class HitCounter:
 
         while self.queue:
 
+            # more than 300s passed? Thats way too old to count
             if currentTimestamp - self.queue[0] >= self.ttl:
                 self.queue.popleft()
             else:
