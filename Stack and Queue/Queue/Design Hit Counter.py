@@ -1,5 +1,6 @@
 from collections import deque
 
+
 class HitCounter:
 
     def __init__(self):
@@ -7,18 +8,16 @@ class HitCounter:
         self.ttl = 300
 
     def hit(self, timestamp):
-        self.evict(timestamp) # not needed but removes accumulated old hits
         self.queue.append(timestamp)
 
     def evict(self, currentTimestamp):
 
         while self.queue:
 
-            if timestamp - self.queue[0] >= self.ttl:
+            if currentTimestamp - self.queue[0] >= self.ttl:
                 self.queue.popleft()
             else:
                 break
-
 
     def getHits(self, timestamp):
 
